@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nails & Beauty Studio | Elegancia en tus Manos</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES DE DISEÑO --- */
+        :root {
+            --color-principal: #D81B60; /* Rosa Fuerte Elegante (Fucsia Profundo) */
+            --color-secundario: #FFFFFF; /* Blanco Puro */
+            --color-acento: #D4AF37; /* Oro Rosado / Dorado Metálico */
+            --color-fondo-suave: #FFF0F5; /* Lavanda/Rosa muy pálido para fondos */
+            --texto-oscuro: #333333;
+            --texto-suave: #666666;
+            --fuente-titulos: 'Playfair Display', serif;
+            --fuente-cuerpo: 'Poppins', sans-serif;
+            --transicion: all 0.3s ease;
+            --sombra: 0 10px 30px rgba(216, 27, 96, 0.15);
+        }
+
+        /* --- RESET & GLOBAL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            color: var(--texto-oscuro);
+            background-color: var(--color-secundario);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--fuente-titulos);
+            color: var(--color-principal);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Utilidades */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .titulo-seccion {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .titulo-seccion::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--color-acento);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Animación Fade In */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- NAVEGACIÓN --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transicion);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--fuente-titulos);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-principal);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transicion);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-principal);
+        }
+
+        .btn-cita-nav {
+            padding: 10px 25px;
+            background: var(--color-principal);
+            color: white !important;
+            border-radius: 30px;
+            border: 2px solid var(--color-principal);
+        }
+
+        .btn-cita-nav:hover {
+            background: transparent;
+            color: var(--color-principal) !important;
+        }
+
+        /* Menú Móvil Hamburger */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--color-principal);
+        }
+
+        /* --- HERO SECTION --- */
+        #inicio {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1604654894610-df63bc536371?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--color-principal);
+            color: white;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: var(--transicion);
+            border: 2px solid var(--color-principal);
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.4);
+        }
+
+        .btn-hero:hover {
+            background: white;
+            color: var(--color-principal);
+            transform: translateY(-3px);
+        }
+
+        /* --- SOBRE MI & GALERÍA NEGOCIO --- */
+        #sobre-mi {
+            background-color: var(--color-secundario);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--texto-suave);
+        }
+
+        /* Galeria del Local (Grid) */
+        .salon-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 200px);
+            gap: 15px;
+        }
+
+        .salon-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: var(--transicion);
+            cursor: pointer;
+        }
+
+        .salon-img:hover {
+            transform: scale(1.03);
+            box-shadow: var(--sombra);
+        }
+
+        .salon-img:nth-child(1) {
+            grid-column: 1 / 3; /* Imagen grande arriba */
+        }
+
+        /* --- SERVICIOS Y PRECIOS --- */
+        #servicios {
+            background-color: var(--color-fondo-suave);
+        }
+
+        .pricing-menu {
+            max-width: 800px;
+            margin: 40px auto 0;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--sombra);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 10px;
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-name h4 {
+            font-family: var(--fuente-cuerpo);
+            font-weight: 600;
+            color: var(--texto-oscuro);
+        }
+
+        .service-name span {
+            font-size: 0.9rem;
+            color: var(--texto-suave);
+        }
+
+        .price {
+            font-family: var(--fuente-titulos);
+            font-weight: 700;
+            color: var(--color-principal);
+            font-size: 1.2rem;
+        }
+
+        /* --- PORTAFOLIO DINÁMICO (CRÍTICO) --- */
+        #galeria-trabajos {
+            background: white;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 10px 30px;
+            border: 2px solid var(--color-principal);
+            background: transparent;
+            color: var(--color-principal);
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: var(--fuente-cuerpo);
+            font-weight: 600;
+            transition: var(--transicion);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--color-principal);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* Modificación: Añadir cursor pointer a los work-item */
+        .work-item {
+            position: relative;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            display: none; /* Oculto por defecto para JS */
+            animation: fadeIn 0.5s ease;
+            cursor: pointer; /* IMPORTANTE: Indica que es clickable */
+        }
+
+        .work-item.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .work-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .work-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(216, 27, 96, 0.9), transparent);
+            padding: 20px;
+            opacity: 0;
+            transition: var(--transicion);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .work-item:hover .overlay {
+            opacity: 1;
+            height: 100%;
+        }
+
+        .overlay h4 {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* --- MODAL / LIGHTBOX CSS --- */
+        .modal-lightbox {
+            display: none; /* Oculto por defecto */
+            position: fixed;
+            z-index: 2000; /* Asegura que esté por encima de todo */
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9); /* Fondo semi-transparente */
+            animation: modal-open 0.3s;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 900px;
+            max-height: 80vh; /* Para que quepa en la pantalla del móvil */
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--color-principal);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        @keyframes modal-open {
+            from {opacity:0} 
+            to {opacity:1}
+        }
+
+        /* --- CONTACTO, HORARIO & MAPA --- */
+        #horario-contacto {
+            background-color: var(--color-fondo-suave);
+            position: relative;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--sombra);
+        }
+
+        .info-box h3 {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box i {
+            color: var(--color-acento);
+        }
+
+        .schedule-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+            color: var(--texto-suave);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            border-radius: 15px;
+            border: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #222;
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .social-icons {
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 50%;
+            margin: 0 10px;
+            font-size: 1.2rem;
+            transition: var(--transicion);
+        }
+
+        .social-icons a:hover {
+            background: var(--color-principal);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        /* --- WHATSAPP FLOTANTE --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: var(--transicion);
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; 
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .about-grid, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .salon-gallery {
+                grid-template-rows: repeat(2, 150px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">CusiMua<span style="color:var(--color-acento);">.</span></div>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#sobre-mi">Sobre Mí</a></li>
+                    <li><a href="#servicios">Precios</a></li>
+                    <li><a href="#galeria-trabajos">Trabajos</a></li>
+                    <li><a href="#horario-contacto">Contacto</a></li>
+                    <li><a href="https://wa.me/1234567890" class="btn-cita-nav">Agendar Cita</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio">
+        <div class="hero-content fade-in">
+            <h1>Arte y Elegancia</h1>
+            <p>Tus manos merecen brillar con estilo propio</p>
+            <a href="https://wa.me/1234567890" class="btn-hero">Agenda tu Cita Ahora</a>
+        </div>
+    </section>
+
+    <section id="sobre-mi" class="section-padding">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="titulo-seccion">Nuestro Estudio</h2>
+            </div>
+            <br><br>
+            <div class="about-grid fade-in">
+                <div class="about-text">
+                    <h3>Pasión por los Detalles</h3>
+                    <p>Bienvenida a mi espacio creativo. Soy especialista certificada en el cuidado y embellecimiento de uñas. Mi misión es ofrecerte no solo un servicio de manicura, sino una experiencia de relajación y belleza.</p>
+                    <p>Utilizamos productos de la más alta calidad para garantizar la salud de tus uñas mientras lucen espectaculares. El ambiente está diseñado con colores femeninos y elegantes para que te sientas como una reina desde que entras.</p>
+                    <div style="margin-top: 20px; color: var(--color-principal); font-weight: bold;">
+                        <i class="fas fa-heart"></i> Ambiente Higiénico & Seguro
+                    </div>
+                </div>
+                <div class="salon-gallery">
+                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fachada Salón" class="salon-img">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Interior Salón" class="salon-img">
+                    <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Estación Manicura" class="salon-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="section-padding">
+        <div class="container">
+            <div class="text-center fade-in">
+                <h2 class="titulo-seccion">Menú de Precios</h2>
+                <p>Calidad premium para tus manos y pies</p>
+            </div>
+
+            <div class="pricing-menu fade-in">
+                <div class="price-item">
+                    <div class="service-name">
+                        <h4>Manicura Clásica</h4>
+                        <span>Limpieza, limado y esmaltado regular</span>
+                    </div>
+                    <div class="price">$150</div>
+                </div>
+                <div class="price-item">
+                    <div class="service-name">
+                        <h4>Gelish (Semipermanente)</h4>
+                        <span>Duración de 21 días con brillo intenso</span>
+                    </div>
+                    <div class="price">$250</div>
+                </div>
+                <div class="price-item">
+                    <div class="service-name">
+                        <h4>Uñas Acrílicas (Set Básico)</h4>
+                        <span>Esculturales o Tip, tono natural o cover</span>
+                    </div>
+                    <div class="price">$350</div>
+                </div>
+                <div class="price-item">
+                    <div class="service-name">
+                        <h4>Pedicura Spa</h4>
+                        <span>Exfoliación, masaje y arreglo de uñas</span>
+                    </div>
+                    <div class="price">$300</div>
+                </div>
+                <div class="price-item">
+                    <div class="service-name">
+                        <h4>Diseño a Mano Alzada</h4>
+                        <span>Precio por uña (Nail Art)</span>
+                    </div>
+                    <div class="price">$30+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria-trabajos" class="section-padding">
+        <div class="container">
+            <div class="text-center fade-in">
+                <h2 class="titulo-seccion">Mi Trabajo</h2>
+                <p style="margin-bottom: 30px;">Selecciona una categoría para ver mis diseños</p>
+            </div>
+
+            <div class="filter-buttons fade-in">
+                <button class="filter-btn active" onclick="filterGallery(event, 'all')">Todas</button>
+                <button class="filter-btn" onclick="filterGallery(event, 'acrilicas')">Acrílicas</button>
+                <button class="filter-btn" onclick="filterGallery(event, 'gel')">Gel / Gelish</button>
+                <button class="filter-btn" onclick="filterGallery(event, 'manicura')">Manicura</button>
+                <button class="filter-btn" onclick="filterGallery(event, 'pedicura')">Pedicura</button>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="work-item acrilicas show" onclick="openModal(this)">
+                    <img src="images/acrilica1.jpg" alt="Uñas Acrílicas">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item acrilicas show" onclick="openModal(this)">
+                    <img src="images/acrilica2.jpg" alt="Uñas Acrílicas">
+                    <div class="overlay"></div>
+                </div>
+
+                <div class="work-item acrilicas show" onclick="openModal(this)">
+                    <img src="images/acrilica3.jpg" alt="Uñas Acrílicas">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item acrilicas show" onclick="openModal(this)">
+                    <img src="images/acrilica4.jpg" alt="Uñas Acrílicas">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item acrilicas show" onclick="openModal(this)">
+                    <img src="images/acrilica5.jpg" alt="Uñas Acrílicas">
+                    <div class="overlay"></div>
+                </div>
+
+                <div class="work-item gel show" onclick="openModal(this)">
+                    <img src="images/gel1.jpg" alt="Gelish">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item gel show" onclick="openModal(this)">
+                    <img src="images/gel2.jpg" alt="Gelish">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item gel show" onclick="openModal(this)">
+                    <img src="images/gel3.jpg" alt="Gelish">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item gel show" onclick="openModal(this)">
+                    <img src="images/gel4.jpg" alt="Gelish">
+                    <div class="overlay"></div>
+                </div>  
+                 <div class="work-item gel show" onclick="openModal(this)">
+                    <img src="images/gel5.jpg" alt="Gelish">
+                    <div class="overlay"></div>
+                </div>
+
+                <div class="work-item manicura show" onclick="openModal(this)">
+                    <img src="images/manicura1.jpg" alt="Manicura">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item manicura show" onclick="openModal(this)">
+                    <img src="images/manicura2.jpg" alt="Manicura">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item manicura show" onclick="openModal(this)">
+                    <img src="images/manicura3.jpg" alt="Manicura">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item manicura show" onclick="openModal(this)">
+                    <img src="images/manicura4.jpg" alt="Manicura">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item manicura show" onclick="openModal(this)">
+                    <img src="images/manicura5.jpg" alt="Manicura">
+                    <div class="overlay"></div>
+                </div>
+
+                <div class="work-item pedicura show" onclick="openModal(this)">
+                    <img src="images/pedicure1.jpg" alt="Pedicura">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item pedicura show" onclick="openModal(this)">
+                    <img src="images/pedicure2.jpg" alt="Pedicura">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item pedicura show" onclick="openModal(this)">
+                    <img src="images/pedicure3.jpg" alt="Pedicura">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item pedicura show" onclick="openModal(this)">
+                    <img src="images/pedicure4.jpg" alt="Pedicura">
+                    <div class="overlay"></div>
+                </div>
+                <div class="work-item pedicura show" onclick="openModal(this)">
+                    <img src="images/pedicure5.jpg" alt="Pedicura">
+                    <div class="overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="imageModal" class="modal-lightbox">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="caption" style="color: white; text-align: center; margin-top: 10px; font-size: 1.2rem;"></div>
+    </div>
+    
+    <section id="horario-contacto" class="section-padding">
+        <div class="container fade-in">
+            <div class="text-center">
+                <h2 class="titulo-seccion">Visítanos</h2>
+            </div>
+            <br>
+            <div class="contact-container">
+                <div class="info-box">
+                    <h3><i class="fas fa-clock"></i> Horario de Atención</h3>
+                    <ul class="schedule-list">
+                        <li><span>Lunes - Viernes</span> <span>10:00 AM - 8:00 PM</span></li>
+                        <li><span>Sábado</span> <span>10:00 AM - 6:00 PM</span></li>
+                        <li><span>Domingo</span> <span>Cerrado</span></li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 30px;"><i class="fas fa-map-marker-alt"></i> Ubicación</h3>
+                    <p>Av. Principal #123, Colonia Centro.<br>Ciudad, Estado.</p>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.536767664654!2d-99.16869368561726!3d19.427020586887554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff35f5bd1563%3A0x6c366f0e2de02ff7!2sEl%20%C3%81ngel%20de%20la%20Independencia!5e0!3m2!1ses-419!2smx!4v1625680000000!5m2!1ses-419!2smx" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 20px; color: white;">CusiMua.</div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <p>Teléfono: (555) 123-4567 | Email: hola@cusimua.com</p>
+            <div class="copyright">
+                © 2023 CusiMua Studio. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Elementos del Modal
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("modalImage");
+        const captionText = document.getElementById("caption");
+        
+        // --- Lógica del Menú Hamburguesa (Móvil) ---
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // --- Lógica de la Galería Dinámica (Filtro) ---
+        // Se cambió para recibir el evento y la categoría
+        function filterGallery(event, category) {
+            const items = document.querySelectorAll('.work-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Actualizar estilo de botones
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Asignar la clase active al botón clickeado
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+
+            // Filtrar Imágenes
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.classList.remove('show');
+                    setTimeout(() => item.classList.add('show'), 10);
+                } else {
+                    if (item.classList.contains(category)) {
+                        item.classList.remove('show');
+                        setTimeout(() => item.classList.add('show'), 10);
+                    } else {
+                        item.classList.remove('show');
+                    }
+                }
+            });
+        }
+
+        // --- Lógica del Lightbox (MODAL) ---
+        function openModal(item) {
+            // 1. Obtener la fuente de la imagen (src) y el título (alt)
+            const imgElement = item.querySelector('img');
+            const titleElement = item.querySelector('.overlay h4');
+            
+            // 2. Asignar los valores al Modal
+            modal.style.display = "block";
+            modalImg.src = imgElement.src;
+            captionText.innerHTML = titleElement ? titleElement.textContent : imgElement.alt;
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Cerrar el modal al hacer clic fuera de la imagen
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // --- Animación al hacer Scroll (Intersection Observer) ---
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
